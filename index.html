@@ -21,51 +21,17 @@
   }
 
   /* Noche estrellada navideña */
-  .estrella {
-    position: fixed;
-    background: white;
-    border-radius: 50%;
-    animation: brillar 2.5s ease-in-out infinite;
-    pointer-events: none;
-    z-index: 1;
-  }
-  @keyframes brillar {
-    0%, 100% { opacity: 0.2; transform: scale(0.8); }
-    50% { opacity: 1; transform: scale(1.25); box-shadow: 0 0 12px 2px rgba(255,255,255,0.9); }
-  }
-  .fugaz {
-    position: fixed;
-    width: 130px;
-    height: 2px;
-    background: linear-gradient(90deg, #fff, transparent);
-    border-radius: 999px;
-    opacity: 0;
-    transform: rotate(-35deg);
-    pointer-events: none;
-    z-index: 1;
-    animation: fugaz linear infinite;
-  }
-  @keyframes fugaz {
-    0% { opacity: 0; transform: translate(0,0) rotate(-35deg); }
-    5% { opacity: 1; }
-    15% { opacity: 0; transform: translate(-380px, 240px) rotate(-35deg); }
-    100% { opacity: 0; transform: translate(-380px, 240px) rotate(-35deg); }
-  }
-  .copo {
-    position: fixed;
-    top: -10px;
-    color: white;
-    opacity: 0.8;
-    animation: caer linear infinite;
-    pointer-events: none;
-    z-index: 1;
-  }
+  .estrella { position: fixed; background: white; border-radius: 50%; animation: brillar 2.5s ease-in-out infinite; pointer-events: none; z-index: 1; }
+  @keyframes brillar { 0%, 100% { opacity: 0.2; transform: scale(0.8); } 50% { opacity: 1; transform: scale(1.25); box-shadow: 0 0 12px 2px rgba(255,255,255,0.9); } }
+  .fugaz { position: fixed; width: 130px; height: 2px; background: linear-gradient(90deg, #fff, transparent); border-radius: 999px; opacity: 0; transform: rotate(-35deg); pointer-events: none; z-index: 1; animation: fugaz linear infinite; }
+  @keyframes fugaz { 0% { opacity: 0; transform: translate(0,0) rotate(-35deg); } 5% { opacity: 1; } 15% { opacity: 0; transform: translate(-380px, 240px) rotate(-35deg); } 100% { opacity: 0; transform: translate(-380px, 240px) rotate(-35deg); } }
+  .copo { position: fixed; top: -10px; color: white; opacity: 0.8; animation: caer linear infinite; pointer-events: none; z-index: 1; }
   @keyframes caer { to { transform: translateY(110vh) rotate(360deg); } }
 
   .card {
     background: #F5EAD9;
     border-radius: 30px;
-    padding: 32px 30px 36px;
+    padding: 42px 30px 36px;
     max-width: 640px;
     width: 100%;
     text-align: center;
@@ -74,38 +40,31 @@
     z-index: 2;
   }
 
-  .santa-img {
-    width: 100%;
-    max-width: 420px;
-    border-radius: 22px;
-    display: block;
-    margin: 0 auto 8px;
-    background: #F5EAD9;
-  }
-
-  /* TÍTULO ESTILO DE LA IMAGEN - NO DORADO */
+  /* TÍTULO MÁS GRANDE Y SIN TAPARSE */
   h1 {
-    margin-bottom: 22px;
-    line-height: 0.95;
-    transform: rotate(-2deg);
+    margin-bottom: 28px;
+    line-height: 1;
+    text-align: center;
   }
   h1 .script {
     font-family: 'Caveat', cursive;
-    font-size: 4.2rem;
+    font-size: 5.5rem;
     font-weight: 700;
     color: #2E3440;
     display: block;
     letter-spacing: -1px;
+    line-height: 0.95;
   }
   h1 .party-badge {
     font-family: 'Archivo Black', sans-serif;
-    font-size: 1.7rem;
+    font-size: 2.1rem;
     color: #fff;
     background: #D43D2A;
-    padding: 8px 18px 7px;
-    border-radius: 8px;
+    padding: 10px 24px 9px;
+    border-radius: 10px;
     display: inline-block;
-    transform: rotate(-3deg) translateY(-8px) translateX(70px);
+    margin-top: 14px;
+    transform: rotate(-2deg);
     letter-spacing: 2px;
     box-shadow: 0 4px 0 rgba(0,0,0,0.12);
   }
@@ -134,53 +93,22 @@
   .paso b { display: block; font-size: 1.4rem; }
 
   @media (max-width: 520px) {
-    h1 .script { font-size: 3.2rem; }
-    h1 .party-badge { font-size: 1.4rem; transform: rotate(-3deg) translateY(-6px) translateX(40px); }
+    h1 .script { font-size: 4rem; }
+    h1 .party-badge { font-size: 1.6rem; padding: 9px 18px 8px; }
     .pasos { flex-direction: column; }
-    .card { padding: 22px 18px 26px; }
+    .card { padding: 28px 18px 26px; }
   }
 </style>
 </head>
 <body>
 
 <script>
-  for(let i=0;i<90;i++){
-    let e = document.createElement('div');
-    e.className = 'estrella';
-    let size = Math.random()*3 + 1;
-    e.style.width = size + 'px';
-    e.style.height = size + 'px';
-    e.style.left = Math.random()*100 + 'vw';
-    e.style.top = Math.random()*100 + 'vh';
-    e.style.animationDelay = (Math.random()*2) + 's';
-    e.style.animationDuration = (Math.random()*2 + 1.5) + 's';
-    document.body.appendChild(e);
-  }
-  for(let i=0;i<8;i++){
-    let f = document.createElement('div');
-    f.className = 'fugaz';
-    f.style.left = (Math.random()*80 + 20) + 'vw';
-    f.style.top = (Math.random()*40) + 'vh';
-    f.style.animationDuration = (Math.random()*4 + 3) + 's';
-    f.style.animationDelay = (Math.random()*6) + 's';
-    document.body.appendChild(f);
-  }
-  for(let i=0;i<25;i++){
-    let n = document.createElement('div');
-    n.className = 'copo';
-    n.innerText = '❄️';
-    n.style.left = Math.random()*100 + 'vw';
-    n.style.fontSize = (Math.random()*12 + 10) + 'px';
-    n.style.animationDuration = (Math.random()*5 + 5) + 's';
-    n.style.animationDelay = (Math.random()*5) + 's';
-    document.body.appendChild(n);
-  }
+  for(let i=0;i<90;i++){ let e=document.createElement('div'); e.className='estrella'; let s=Math.random()*3+1; e.style.width=s+'px'; e.style.height=s+'px'; e.style.left=Math.random()*100+'vw'; e.style.top=Math.random()*100+'vh'; e.style.animationDelay=(Math.random()*2)+'s'; e.style.animationDuration=(Math.random()*2+1.5)+'s'; document.body.appendChild(e); }
+  for(let i=0;i<8;i++){ let f=document.createElement('div'); f.className='fugaz'; f.style.left=(Math.random()*80+20)+'vw'; f.style.top=(Math.random()*40)+'vh'; f.style.animationDuration=(Math.random()*4+3)+'s'; f.style.animationDelay=(Math.random()*6)+'s'; document.body.appendChild(f); }
+  for(let i=0;i<25;i++){ let n=document.createElement('div'); n.className='copo'; n.innerText='❄️'; n.style.left=Math.random()*100+'vw'; n.style.fontSize=(Math.random()*12+10)+'px'; n.style.animationDuration=(Math.random()*5+5)+'s'; n.style.animationDelay=(Math.random()*5)+'s'; document.body.appendChild(n); }
 </script>
 
 <div class="card">
-  <!-- La imagen debe llamarse santa.jpg y estar en la misma carpeta -->
-  <img class="santa-img" src="santa.jpg" alt="Santa's Little Party - Santa DJ Christmas Party">
-
   <h1>
     <span class="script">🎅 Santa's Little</span>
     <span class="party-badge">PARTY 🎄</span>
