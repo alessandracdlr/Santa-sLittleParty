@@ -33,11 +33,8 @@
     position: relative;
     z-index: 2;
   }
-  h1 { font-size: 2.6rem; line-height: 1.1; margin-bottom: 8px; }
-  h1 span { display: block; font-size: 1.1rem; letter-spacing: 3px; text-transform: uppercase; color: #ffde59; margin-bottom: 6px; }
-  .sub { color: #ffd6d6; font-weight: 600; margin-bottom: 20px; }
+  h1 { font-size: 2.6rem; line-height: 1.15; margin-bottom: 22px; }
   p { font-size: 1.05rem; line-height: 1.65; color: #f2f2f2; margin-bottom: 16px; }
-  .highlight { background: rgba(255,255,255,0.15); border-radius: 16px; padding: 16px; font-style: italic; }
 
   .btn-spotify {
     display: inline-flex;
@@ -55,10 +52,20 @@
     box-shadow: 0 8px 20px rgba(29,185,84,0.4);
   }
   .btn-spotify:hover { transform: scale(1.05); box-shadow: 0 12px 28px rgba(29,185,84,0.6); }
+
+  .qr-box {
+    background: #fff;
+    display: inline-block;
+    padding: 16px 16px 12px;
+    border-radius: 20px;
+    margin-top: 18px;
+  }
+  .qr-box img { width: 180px; height: 180px; display: block; }
+  .qr-box span { color: #1a3a2a; font-weight: 700; font-size: 0.95rem; display: block; margin-top: 8px; }
+
   .pasos { display: flex; gap: 12px; margin-top: 22px; text-align: left; }
   .paso { flex: 1; background: #fff; color: #1a3a2a; border-radius: 16px; padding: 14px; }
   .paso b { display: block; font-size: 1.4rem; }
-  .footer { margin-top: 22px; font-size: 0.9rem; opacity: 0.8; }
 
   @media (max-width: 520px) {
     h1 { font-size: 2rem; }
@@ -69,7 +76,6 @@
 <body>
 
 <script>
-  // Nieve cayendo ❄️
   for(let i=0;i<30;i++){
     let s = document.createElement('div');
     s.className = 'nieve';
@@ -82,31 +88,26 @@
 </script>
 
 <div class="card">
-  <h1><span>🎅 Santa's Little Party 🎄</span>¡Nuestra Playlist Navideña!</h1>
-  <div class="sub">❤️🎶 La banda sonora de nuestra Navidad 🎶❤️</div>
+  <h1>🎅 Santa's Little Party 🎄</h1>
 
-  <p>¡La Navidad se disfruta mucho más cuando la música la compartimos entre todos! Queremos crear una playlist navideña colaborativa donde cada integrante del equipo pueda aportar su canción favorita y sumar un poquito de su espíritu navideño a esta celebración.</p>
+  <p>¡La Navidad se disfruta mucho más cuando la música la compartimos entre todos! Queremos crear una playlist navideña colaborativa donde cada integrante del equipo pueda aportar su canción favorita y sumar un poquito de su espíritu navideño a esta celebración. Solo tienes que ingresar al enlace de Spotify, agregar esa canción que no puede faltar en tu Navidad y dejar que los demás también la descubran. Desde clásicos navideños hasta canciones que ponen a todos de buen humor, ¡cada aporte cuenta! Así que prepara tu elección, comparte tu ritmo y hagamos juntos la banda sonora de nuestra Navidad. ❤️🎶</p>
 
-  <div class="highlight">
-    Solo tienes que ingresar al enlace de Spotify, agregar esa canción que no puede faltar en tu Navidad y dejar que los demás también la descubran.
-  </div>
-
-  <p>Desde clásicos navideños hasta canciones que ponen a todos de buen humor, ¡cada aporte cuenta! Así que prepara tu elección, comparte tu ritmo y hagamos juntos la banda sonora de nuestra Navidad.</p>
-
-  <!-- 👇👇 AQUÍ PEGA TU ENLACE DE SPOTIFY 👇👇 -->
-  <a class="btn-spotify" href="https://open.spotify.com/playlist/TU_ENLACE_AQUI" target="_blank">
+  <a class="btn-spotify" href="https://open.spotify.com/playlist/6LaBtQZ8HakEfcYI8USyZt?si=ba3ba18529c74350&pt=0ceac417799a99bbcf029d2ec3207726" target="_blank">
     🎵 Agregar mi canción en Spotify
   </a>
+
   <br>
-  <small>Si el botón no abre, copia este enlace: <br> https://open.spotify.com/playlist/TU_ENLACE_AQUI</small>
+
+  <div class="qr-box">
+    <img src="https://api.qrserver.com/v1/create-qr-code/?size=300x300&margin=10&color=0b2e1f&bgcolor=ffffff&data=https%3A%2F%2Fopen.spotify.com%2Fplaylist%2F6LaBtQZ8HakEfcYI8USyZt%3Fsi%3Dba3ba18529c74350%26pt%3D0ceac417799a99bbcf029d2ec3207726" alt="QR para la playlist de Spotify">
+    <span>📱 Escanea y agrega tu canción</span>
+  </div>
 
   <div class="pasos">
-    <div class="paso"><b>1️⃣</b> Haz clic en el botón verde</div>
+    <div class="paso"><b>1️⃣</b> Haz clic en el botón verde o escanea el QR</div>
     <div class="paso"><b>2️⃣</b> Busca tu canción favorita</div>
     <div class="paso"><b>3️⃣</b> ¡Listo! Ya eres parte de la fiesta 🎉</div>
   </div>
-
-  <div class="footer">Hecho con ❤️ para el mejor equipo • Santa's Little Party 2026</div>
 </div>
 
 </body>
