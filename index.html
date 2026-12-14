@@ -8,7 +8,7 @@
     * { margin: 0; padding: 0; box-sizing: border-box; }
   body {
     font-family: 'Segoe UI', sans-serif;
-    background: linear-gradient(180deg, #0b2e1f 0%, #123f2a 50%, #1a5c3a 100%);
+    background: linear-gradient(180deg, #020617 0%, #0a1a3f 45%, #1e3a6e 75%, #2a4a8a 100%);
     color: white;
     min-height: 100vh;
     display: flex;
@@ -16,24 +16,68 @@
     align-items: center;
     padding: 20px;
     overflow-x: hidden;
+    position: relative;
   }
-  .nieve { position: fixed; top: -10px; font-size: 20px; animation: caer linear infinite; opacity: 0.8; pointer-events: none; }
-  @keyframes caer { to { transform: translateY(110vh) rotate(360deg); } }
+
+  .estrella {
+    position: fixed;
+    background: white;
+    border-radius: 50%;
+    animation: brillar 2s ease-in-out infinite;
+    pointer-events: none;
+    z-index: 1;
+  }
+  @keyframes brillar {
+    0%, 100% { opacity: 0.2; transform: scale(0.8); }
+    50% { opacity: 1; transform: scale(1.2); box-shadow: 0 0 10px 2px rgba(255,255,255,0.8); }
+  }
+
+  .fugaz {
+    position: fixed;
+    width: 120px;
+    height: 2px;
+    background: linear-gradient(90deg, white, transparent);
+    border-radius: 999px;
+    opacity: 0;
+    transform: rotate(-35deg);
+    pointer-events: none;
+    z-index: 1;
+    animation: fugaz linear infinite;
+  }
+  @keyframes fugaz {
+    0% { opacity: 0; transform: translate(0,0) rotate(-35deg); }
+    5% { opacity: 1; }
+    15% { opacity: 0; transform: translate(-350px, 220px) rotate(-35deg); }
+    100% { opacity: 0; transform: translate(-350px, 220px) rotate(-35deg); }
+  }
 
   .card {
-    background: rgba(255,255,255,0.12);
-    backdrop-filter: blur(10px);
+    background: rgba(255,255,255,0.10);
+    backdrop-filter: blur(12px);
     border: 1px solid rgba(255,255,255,0.25);
     border-radius: 28px;
     padding: 40px 30px;
     max-width: 620px;
     width: 100%;
     text-align: center;
-    box-shadow: 0 20px 50px rgba(0,0,0,0.35);
+    box-shadow: 0 20px 50px rgba(0,0,0,0.45);
     position: relative;
     z-index: 2;
   }
-  h1 { font-size: 2.6rem; line-height: 1.15; margin-bottom: 22px; }
+
+  /* TÍTULO DORADO */
+  h1 {
+    font-size: 2.7rem;
+    line-height: 1.15;
+    margin-bottom: 22px;
+    font-weight: 900;
+    background: linear-gradient(180deg, #FFF8B0 0%, #FFD700 35%, #FFB800 55%, #FFF3A3 75%, #D4AF37 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    filter: drop-shadow(0 0 12px rgba(255,215,0,0.7)) drop-shadow(0 2px 0 rgba(120,85,0,0.8));
+  }
+
   p { font-size: 1.05rem; line-height: 1.65; color: #f2f2f2; margin-bottom: 16px; }
 
   .btn-spotify {
@@ -53,16 +97,6 @@
   }
   .btn-spotify:hover { transform: scale(1.05); box-shadow: 0 12px 28px rgba(29,185,84,0.6); }
 
-  .qr-box {
-    background: #fff;
-    display: inline-block;
-    padding: 16px 16px 12px;
-    border-radius: 20px;
-    margin-top: 18px;
-  }
-  .qr-box img { width: 180px; height: 180px; display: block; }
-  .qr-box span { color: #1a3a2a; font-weight: 700; font-size: 0.95rem; display: block; margin-top: 8px; }
-
   .pasos { display: flex; gap: 12px; margin-top: 22px; text-align: left; }
   .paso { flex: 1; background: #fff; color: #1a3a2a; border-radius: 16px; padding: 14px; }
   .paso b { display: block; font-size: 1.4rem; }
@@ -76,14 +110,27 @@
 <body>
 
 <script>
-  for(let i=0;i<30;i++){
-    let s = document.createElement('div');
-    s.className = 'nieve';
-    s.innerText = ['❄️','✨','🎄','⭐'][Math.floor(Math.random()*4)];
-    s.style.left = Math.random()*100 + 'vw';
-    s.style.animationDuration = (Math.random()*5 + 4) + 's';
-    s.style.animationDelay = (Math.random()*5) + 's';
-    document.body.appendChild(s);
+  for(let i=0;i<80;i++){
+    let e = document.createElement('div');
+    e.className = 'estrella';
+    let size = Math.random()*3 + 1;
+    e.style.width = size + 'px';
+    e.style.height = size + 'px';
+    e.style.left = Math.random()*100 + 'vw';
+    e.style.top = Math.random()*100 + 'vh';
+    e.style.animationDelay = (Math.random()*2) + 's';
+    e.style.animationDuration = (Math.random()*2 + 1.5) + 's';
+    document.body.appendChild(e);
+  }
+
+  for(let i=0;i<8;i++){
+    let f = document.createElement('div');
+    f.className = 'fugaz';
+    f.style.left = (Math.random()*80 + 20) + 'vw';
+    f.style.top = (Math.random()*40) + 'vh';
+    f.style.animationDuration = (Math.random()*4 + 3) + 's';
+    f.style.animationDelay = (Math.random()*6) + 's';
+    document.body.appendChild(f);
   }
 </script>
 
@@ -96,15 +143,8 @@
     🎵 Agregar mi canción en Spotify
   </a>
 
-  <br>
-
-  <div class="qr-box">
-    <img src="https://api.qrserver.com/v1/create-qr-code/?size=300x300&margin=10&color=0b2e1f&bgcolor=ffffff&data=https%3A%2F%2Fopen.spotify.com%2Fplaylist%2F6LaBtQZ8HakEfcYI8USyZt%3Fsi%3Dba3ba18529c74350%26pt%3D0ceac417799a99bbcf029d2ec3207726" alt="QR para la playlist de Spotify">
-    <span>📱 Escanea y agrega tu canción</span>
-  </div>
-
   <div class="pasos">
-    <div class="paso"><b>1️⃣</b> Haz clic en el botón verde o escanea el QR</div>
+    <div class="paso"><b>1️⃣</b> Haz clic en el botón verde</div>
     <div class="paso"><b>2️⃣</b> Busca tu canción favorita</div>
     <div class="paso"><b>3️⃣</b> ¡Listo! Ya eres parte de la fiesta 🎉</div>
   </div>
