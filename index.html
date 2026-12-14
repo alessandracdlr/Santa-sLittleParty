@@ -19,8 +19,6 @@
     overflow-x: hidden;
     position: relative;
   }
-
-  /* Noche estrellada navideña */
   .estrella { position: fixed; background: white; border-radius: 50%; animation: brillar 2.5s ease-in-out infinite; pointer-events: none; z-index: 1; }
   @keyframes brillar { 0%, 100% { opacity: 0.2; transform: scale(0.8); } 50% { opacity: 1; transform: scale(1.25); box-shadow: 0 0 12px 2px rgba(255,255,255,0.9); } }
   .fugaz { position: fixed; width: 130px; height: 2px; background: linear-gradient(90deg, #fff, transparent); border-radius: 999px; opacity: 0; transform: rotate(-35deg); pointer-events: none; z-index: 1; animation: fugaz linear infinite; }
@@ -40,11 +38,12 @@
     z-index: 2;
   }
 
-  /* TÍTULO MÁS GRANDE Y SIN TAPARSE */
+  /* TÍTULO ESTILO IMAGEN: inclinado, a la derecha y por debajo, sin tapar */
   h1 {
+    display: inline-block;
+    text-align: left;
     margin-bottom: 28px;
     line-height: 1;
-    text-align: center;
   }
   h1 .script {
     font-family: 'Caveat', cursive;
@@ -55,6 +54,12 @@
     letter-spacing: -1px;
     line-height: 0.95;
   }
+  h1 .party-wrap {
+    display: block;
+    text-align: right;
+    margin-top: 10px;
+    padding-right: 8px;
+  }
   h1 .party-badge {
     font-family: 'Archivo Black', sans-serif;
     font-size: 2.1rem;
@@ -63,14 +68,12 @@
     padding: 10px 24px 9px;
     border-radius: 10px;
     display: inline-block;
-    margin-top: 14px;
-    transform: rotate(-2deg);
+    transform: rotate(-3deg);
     letter-spacing: 2px;
     box-shadow: 0 4px 0 rgba(0,0,0,0.12);
   }
 
   p { font-size: 1.07rem; line-height: 1.7; color: #2E3440; margin-bottom: 16px; font-weight: 500; }
-
   .btn-spotify {
     display: inline-flex;
     align-items: center;
@@ -87,11 +90,9 @@
     box-shadow: 0 8px 20px rgba(29,185,84,0.45);
   }
   .btn-spotify:hover { transform: scale(1.05); box-shadow: 0 12px 28px rgba(29,185,84,0.65); }
-
   .pasos { display: flex; gap: 12px; margin-top: 6px; text-align: left; }
   .paso { flex: 1; background: #fff; color: #1a3a2a; border-radius: 16px; padding: 14px; border: 1px solid #e8dcc3; }
   .paso b { display: block; font-size: 1.4rem; }
-
   @media (max-width: 520px) {
     h1 .script { font-size: 4rem; }
     h1 .party-badge { font-size: 1.6rem; padding: 9px 18px 8px; }
@@ -101,25 +102,20 @@
 </style>
 </head>
 <body>
-
 <script>
   for(let i=0;i<90;i++){ let e=document.createElement('div'); e.className='estrella'; let s=Math.random()*3+1; e.style.width=s+'px'; e.style.height=s+'px'; e.style.left=Math.random()*100+'vw'; e.style.top=Math.random()*100+'vh'; e.style.animationDelay=(Math.random()*2)+'s'; e.style.animationDuration=(Math.random()*2+1.5)+'s'; document.body.appendChild(e); }
   for(let i=0;i<8;i++){ let f=document.createElement('div'); f.className='fugaz'; f.style.left=(Math.random()*80+20)+'vw'; f.style.top=(Math.random()*40)+'vh'; f.style.animationDuration=(Math.random()*4+3)+'s'; f.style.animationDelay=(Math.random()*6)+'s'; document.body.appendChild(f); }
   for(let i=0;i<25;i++){ let n=document.createElement('div'); n.className='copo'; n.innerText='❄️'; n.style.left=Math.random()*100+'vw'; n.style.fontSize=(Math.random()*12+10)+'px'; n.style.animationDuration=(Math.random()*5+5)+'s'; n.style.animationDelay=(Math.random()*5)+'s'; document.body.appendChild(n); }
 </script>
-
 <div class="card">
   <h1>
     <span class="script">🎅 Santa's Little</span>
-    <span class="party-badge">PARTY 🎄</span>
+    <span class="party-wrap"><span class="party-badge">PARTY 🎄</span></span>
   </h1>
 
   <p>¡La Navidad se disfruta mucho más cuando la música la compartimos entre todos!</p>
-
   <p>Queremos crear una playlist navideña colaborativa donde cada integrante del equipo pueda aportar su canción favorita y sumar un poquito de su espíritu navideño a esta celebración.</p>
-
   <p>Solo tienes que ingresar al enlace de Spotify, agregar esa canción que no puede faltar en tu Navidad y dejar que los demás también la descubran.</p>
-
   <p>Desde clásicos navideños hasta canciones que ponen a todos de buen humor, ¡cada aporte cuenta! Así que prepara tu elección, comparte tu ritmo y hagamos juntos la banda sonora de nuestra Navidad. ❤️🎶</p>
 
   <a class="btn-spotify" href="https://open.spotify.com/playlist/6LaBtQZ8HakEfcYI8USyZt?si=156e117d14114380&pt=8a752276a9d16ac720d164198b85ed02" target="_blank">
@@ -132,6 +128,5 @@
     <div class="paso"><b>3️⃣</b> ¡Listo! Ya eres parte de la fiesta 🎉</div>
   </div>
 </div>
-
 </body>
 </html>
