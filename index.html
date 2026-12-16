@@ -13,8 +13,6 @@
   .nieve { position: fixed; top: -12px; background: white; border-radius: 50%; opacity: 0.95; z-index: 3; pointer-events: none; animation: caer linear infinite; }
   @keyframes caer { to { transform: translateY(110vh); } }
   .franja { background: #F5EAD9; width: min(720px, 92vw); min-height: 100vh; margin: 0 auto; padding: 36px 32px 40px; text-align: center; position: relative; z-index: 2; }
-
-  /* TÍTULO GIGANTE TODO EN LETRA CORRIDA + ICONOS */
   .titulo-wrap { margin-bottom: 16px; }
   .iconos-top { display: flex; justify-content: center; gap: 14px; margin-bottom: 6px; }
   .iconos-top svg { width: 38px; height: 38px; }
@@ -22,16 +20,16 @@
   .titulo-corrido span { color: #2E3440; font-size: 5.8rem; display: block; }
   .titulo-sub { font-family: 'Caveat', cursive; font-size: 2rem; color: #1F9D55; line-height: 1; margin-top: 6px; display: flex; align-items: center; justify-content: center; gap: 10px; }
   .titulo-sub svg { width: 26px; height: 26px; flex-shrink: 0; }
-
   p { font-size: 1.08rem; line-height: 1.7; color: #2E3440; margin-bottom: 12px; font-weight: 500; text-align: left; }
   p strong { color: #B91C1C; }
   .center { text-align: center; }
   .alerta { background: #FEE2E2; border: 2px solid #D43D2A; border-radius: 16px; padding: 14px; color: #7F1D1D; font-weight: 800; margin: 12px 0; display: none; text-align: center; }
   .alerta.mostrar { display: block; }
+  .modo { background: #FEF3C7; border-radius: 12px; padding: 10px; font-size: 0.85rem; font-weight: 800; color: #6b5a3e; margin: 10px 0; display: none; }
+  .modo.mostrar { display: block; }
   .label { display: block; text-align: left; font-weight: 900; color: #2E3440; margin: 18px 0 6px; }
   input[type="text"] { width: 100%; padding: 14px 16px; border: 2px solid #e8dcc3; border-radius: 14px; font-size: 1rem; font-family: 'Nunito', sans-serif; outline: none; background: white; }
   input[type="text"]:focus { border-color: #D43D2A; }
-
   .dado-wrap { background: #2E3440; border-radius: 22px; padding: 24px 18px; margin: 22px 0 8px; color: white; border: 3px dashed #FFD700; }
   .dado { width: 110px; height: 110px; background: white; border-radius: 22px; margin: 0 auto 14px; display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(3, 1fr); padding: 16px; gap: 4px; box-shadow: 0 10px 0 #CBD5E1; }
   .dado.rodando { animation: rodar 0.15s infinite; }
@@ -39,13 +37,11 @@
   .punto { width: 18px; height: 18px; background: #D43D2A; border-radius: 50%; margin: auto; opacity: 0; }
   .punto.on { opacity: 1; }
   .numero-texto { font-family: 'Archivo Black', sans-serif; color: #FFD700; font-size: 1.2rem; margin-top: 6px; min-height: 22px; }
-
   .btn { background: #D43D2A; color: white; border: none; font-family: 'Nunito', sans-serif; font-weight: 900; font-size: 1.25rem; padding: 16px 32px; border-radius: 50px; cursor: pointer; margin: 16px 0 6px; box-shadow: 0 8px 0 #7F1D1D; }
   .btn:active { transform: translateY(4px); box-shadow: 0 4px 0 #7F1D1D; }
   .btn:disabled { opacity: 0.6; cursor: not-allowed; }
   .btn-verde { background: #1F9D55; box-shadow: 0 8px 0 #0f6b31; }
   .btn-negro { background: #2E3440; box-shadow: 0 8px 0 #111827; font-size: 1rem; padding: 12px 22px; }
-
   #reto { display: none; background: white; border: 2px dashed #D43D2A; border-radius: 20px; padding: 22px 20px; margin-top: 18px; text-align: left; animation: aparecer 0.4s; }
   #reto.mostrar { display: block; }
   @keyframes aparecer { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
@@ -54,7 +50,6 @@
   #reto-texto { color: #2E3440; font-size: 1.08rem; line-height: 1.6; margin: 0; }
   #reto-ejemplo { background: #FEF3C7; border-radius: 12px; padding: 12px 14px; margin-top: 12px; font-style: italic; color: #6b5a3e; display: none; }
   #reto-ejemplo.mostrar { display: block; }
-
   #subir-box { display: none; margin-top: 20px; background: #FFFBEB; border: 2px solid #FFD700; border-radius: 20px; padding: 20px; text-align: center; }
   #subir-box.mostrar { display: block; }
   .drop { border: 3px dashed #D43D2A; border-radius: 16px; padding: 22px 14px; background: white; cursor: pointer; margin-top: 10px; display: block; }
@@ -85,16 +80,11 @@
 <script>for(let i=0;i<50;i++){let n=document.createElement('div');n.className='nieve';let s=Math.random()*5+2;n.style.width=s+'px';n.style.height=s+'px';n.style.left=Math.random()*100+'vw';n.style.animationDuration=(Math.random()*5+5)+'s';n.style.animationDelay=(Math.random()*5)+'s';document.body.appendChild(n);}</script>
 
 <div class="franja">
-  <!-- TÍTULO GIGANTE LETRA CORRIDA + ICONOS NAVIDEÑOS SVG -->
   <div class="titulo-wrap">
     <div class="iconos-top">
-      <!-- Copo de nieve -->
       <svg viewBox="0 0 24 24" fill="none"><path d="M12 2v20M4 6l16 12M20 6L4 18M12 2l-2 2M12 2l2 2M12 22l-2-2M12 22l2-2" stroke="#1F9D55" stroke-width="1.8" stroke-linecap="round"/></svg>
-      <!-- Árbol -->
       <svg viewBox="0 0 24 24" fill="none"><path d="M12 2L6 12h3l-4 6h14l-4-6h3L12 2z" fill="#1F9D55"/><rect x="10.5" y="18" width="3" height="4" rx="1" fill="#7C4A1E"/><circle cx="12" cy="2.5" r="1.5" fill="#FFD700"/></svg>
-      <!-- Regalo -->
       <svg viewBox="0 0 24 24" fill="none"><rect x="3" y="10" width="18" height="11" rx="2" fill="#D43D2A"/><rect x="10" y="10" width="4" height="11" fill="#FFD700"/><path d="M12 10V7a2 2 0 012-2c1 0 2 1 2 2s-1 2-2 2h-2zM12 10V7a2 2 0 00-2-2c-1 0-2 1-2 2s1 2 2 2h2z" fill="#FFD700"/></svg>
-      <!-- Campana -->
       <svg viewBox="0 0 24 24" fill="none"><path d="M12 3c3 0 5 3 5 7 0 3 1 4 2 5H5c1-1 2-2 2-5 0-4 2-7 5-7z" fill="#FFD700"/><circle cx="12" cy="20" r="2" fill="#D43D2A"/></svg>
     </div>
     <div class="titulo-corrido">¡Llegó la<span>Ruleta Navideña!</span></div>
@@ -111,6 +101,7 @@
   <p class="center"><strong>¿Listos para jugar? ¡Que comience la diversión navideña!</strong></p>
 
   <div id="alertaBloqueo" class="alerta"></div>
+  <div id="modoAviso" class="modo"></div>
 
   <label class="label">Tu nombre:</label>
   <input type="text" id="inputNombre" placeholder="Ej: María, Carlos, Lucía...">
@@ -135,7 +126,6 @@
     <button class="btn btn-negro" onclick="elegirNumero(6)">6</button>
   </div>
 
-  <!-- RETO SORPRESA - SOLO APARECE AL LANZAR -->
   <div id="reto">
     <div id="reto-num">RETO SORPRESA</div>
     <div id="reto-titulo">¡Tu desafío!</div>
@@ -172,12 +162,27 @@
     appId: "PEGA_AQUI_TU_APP_ID"
   };
   // =====================================================================
-  firebase.initializeApp(firebaseConfig);
-  const db = firebase.database();
-  const galeriaRef = db.ref('galeria_ruleta_navidenia');
-  const nombresRef = db.ref('nombres_ruleta_navidenia');
 
-  // RETOS OCULTOS - NO SE MUESTRAN EN LA WEB HASTA QUE SALEN
+  // --- CORRECCIÓN: Firebase NO debe romper el dado si la config aún no está pegada ---
+  let db = null, galeriaRef = null, nombresRef = null, firebaseListo = false;
+  try {
+    if (firebaseConfig.apiKey && !firebaseConfig.apiKey.includes("PEGA_AQUI")) {
+      firebase.initializeApp(firebaseConfig);
+      db = firebase.database();
+      galeriaRef = db.ref('galeria_ruleta_navidenia');
+      nombresRef = db.ref('nombres_ruleta_navidenia');
+      firebaseListo = true;
+    } else {
+      document.getElementById('modoAviso').textContent = 'Modo prueba: el dado funciona en este celular. Pega tu config de Firebase para que la galería sea general para todos.';
+      document.getElementById('modoAviso').classList.add('mostrar');
+    }
+  } catch(e) {
+    console.log('Firebase no disponible, modo local:', e);
+    firebaseListo = false;
+    document.getElementById('modoAviso').textContent = 'Modo prueba: el dado funciona en este celular. Revisa tu config de Firebase para modo general.';
+    document.getElementById('modoAviso').classList.add('mostrar');
+  }
+
   const retos = [
     { num: 1, titulo: "¡Look navideño!", texto: "Utiliza algo navideño: un gorro, una vincha, un accesorio rojo o verde. ¡Mientras más creativo, mejor!", ejemplo: "" },
     { num: 2, titulo: "¡Esenciales navideños!", texto: "Muestra tu taza favorita o algún objeto que no puede faltar en tu escritorio durante diciembre.", ejemplo: "" },
@@ -192,17 +197,13 @@
   mostrarCara(6);
 
   function normalizarNombre(txt){ return txt.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9 ]/g,'').trim().replace(/\s+/g,' '); }
-  if(localStorage.getItem('ya_jugo_ruleta') === 'si'){ bloquearTodo('Este dispositivo ya participó. Solo se puede participar 1 vez.'); }
   function bloquearTodo(msg){ document.getElementById('alertaBloqueo').textContent = msg; document.getElementById('alertaBloqueo').classList.add('mostrar'); document.getElementById('btnLanzar').disabled = true; }
+  if(localStorage.getItem('ya_jugo_ruleta') === 'si'){ bloquearTodo('Este dispositivo ya participó. Solo se puede participar 1 vez.'); }
 
   let rodando = false, retoActual = null, fotoData = null, galeriaActual = [];
 
-  // GALERÍA GENERAL - EN VIVO PARA TODOS
-  galeriaRef.orderByChild('fecha').on('value', (snap) => {
-    const val = snap.val() || {};
-    galeriaActual = Object.values(val).sort((a,b) => b.fecha - a.fecha);
-    renderGaleria();
-  });
+  // --- GALERÍA: Firebase si está listo, si no local ---
+  function obtenerGaleriaLocal(){ try { return JSON.parse(localStorage.getItem('galeria_ruleta_local') || '[]'); } catch(e){ return []; } }
   function renderGaleria(){
     const cont = document.getElementById('galeria');
     if(galeriaActual.length === 0){ cont.innerHTML = '<div class="galeria-vacia">Aún no hay fotos. ¡Sé la primera persona en completar un reto!</div>'; return; }
@@ -212,38 +213,72 @@
         <div class="card-foto-info"><b>${item.nombre}</b><span>RETO ${item.retoNum} - ${item.retoTitulo}</span><p>${item.retoTexto}</p></div>
       </div>`).join('');
   }
-  function borrarGaleria(){ if(!confirm('¿Borrar todas las fotos generales? Esto lo borra para todos.')) return; galeriaRef.remove(); nombresRef.remove(); localStorage.removeItem('ya_jugo_ruleta'); }
-
-  async function verificarNombre(){
-    const nombre = document.getElementById('inputNombre').value.trim();
-    if(!nombre){ document.getElementById('mensaje').textContent = 'Primero escribe tu nombre.'; document.getElementById('mensaje').className = 'error'; document.getElementById('inputNombre').focus(); return null; }
-    const clave = normalizarNombre(nombre).replace(/ /g,'_');
-    const snap = await nombresRef.child(clave).get();
-    if(snap.exists() && snap.val().yaJugo){
-      document.getElementById('mensaje').textContent = '“' + nombre + '” ya participó. No puede jugar otra vez.';
-      document.getElementById('mensaje').className = 'error'; return null;
-    }
-    return { nombre, clave };
+  if (firebaseListo) {
+    galeriaRef.orderByChild('fecha').on('value', (snap) => {
+      const val = snap.val() || {};
+      galeriaActual = Object.values(val).sort((a,b) => b.fecha - a.fecha);
+      renderGaleria();
+    }, (err) => { console.log(err); galeriaActual = obtenerGaleriaLocal(); renderGaleria(); });
+  } else {
+    galeriaActual = obtenerGaleriaLocal();
+    renderGaleria();
+  }
+  function borrarGaleria(){
+    if(!confirm('¿Borrar todas las fotos?')) return;
+    if(firebaseListo){ galeriaRef.remove(); nombresRef.remove(); }
+    localStorage.removeItem('galeria_ruleta_local'); localStorage.removeItem('ya_jugo_ruleta');
+    galeriaActual = []; renderGaleria(); location.reload();
   }
 
-  async function lanzarDado(){
+  // --- CORRECCIÓN CLAVE: el nombre se verifica SIN bloquear el dado ---
+  // Antes: verificarNombre() era async y esperaba a Firebase, y si Firebase fallaba, el dado nunca giraba.
+  // Ahora: si Firebase no está listo, solo se revisa en local y el dado gira de inmediato.
+  function obtenerNombre(){
+    const nombre = document.getElementById('inputNombre').value.trim();
+    if(!nombre){
+      document.getElementById('mensaje').textContent = 'Primero escribe tu nombre.';
+      document.getElementById('mensaje').className = 'error';
+      document.getElementById('inputNombre').focus();
+      return null;
+    }
+    if(localStorage.getItem('ya_jugo_ruleta') === 'si'){
+      document.getElementById('mensaje').textContent = 'Este dispositivo ya participó.';
+      document.getElementById('mensaje').className = 'error';
+      return null;
+    }
+    return { nombre, clave: normalizarNombre(nombre).replace(/ /g,'_') };
+  }
+
+  function lanzarDado(){
     if(rodando) return;
-    const check = await verificarNombre(); if(!check) return;
+    const check = obtenerNombre(); if(!check) return;
+    // El dado gira de inmediato, sin esperar a Firebase
     rodando = true;
     const dado = document.getElementById('dado'); const texto = document.getElementById('numeroTexto');
     dado.classList.add('rodando');
-    let contador = 0; let intervalo = setInterval(() => {
-      const temp = Math.floor(Math.random()*6)+1; mostrarCara(temp); texto.textContent = 'Lanzando... ' + temp; contador++;
-      if(contador > 14){ clearInterval(intervalo); const final = Math.floor(Math.random()*6)+1; mostrarCara(final); dado.classList.remove('rodando'); texto.textContent = '¡Te tocó el ' + final + '!'; mostrarReto(final); rodando = false; }
+    let contador = 0;
+    let intervalo = setInterval(() => {
+      const temp = Math.floor(Math.random()*6)+1;
+      mostrarCara(temp); texto.textContent = 'Lanzando... ' + temp; contador++;
+      if(contador > 14){
+        clearInterval(intervalo);
+        const final = Math.floor(Math.random()*6)+1;
+        mostrarCara(final); dado.classList.remove('rodando');
+        texto.textContent = '¡Te tocó el ' + final + '!';
+        mostrarReto(final);
+        rodando = false;
+      }
     }, 100);
   }
-  async function elegirNumero(n){
-    const check = await verificarNombre(); if(!check) return;
+
+  function elegirNumero(n){
+    const check = obtenerNombre(); if(!check) return;
     mostrarCara(n);
     document.getElementById('numeroTexto').textContent = 'Elegiste el ' + n + ' - ¡Sorpresa!';
     mostrarReto(n);
     document.getElementById('reto').scrollIntoView({ behavior: 'smooth', block: 'center' });
   }
+
   function mostrarReto(n){
     retoActual = retos[n-1];
     document.getElementById('reto-num').textContent = 'RETO SORPRESA ' + retoActual.num;
@@ -279,14 +314,35 @@
   }
 
   async function publicarFoto(){
-    const check = await verificarNombre(); if(!check) return;
+    const check = obtenerNombre(); if(!check) return;
     const msg = document.getElementById('mensaje');
     if(!retoActual){ msg.textContent = 'Primero lanza el dado para que te toque tu reto sorpresa.'; msg.className = 'error'; return; }
     if(!fotoData){ msg.textContent = 'Elige una foto primero.'; msg.className = 'error'; return; }
+
+    // Verificación de nombre duplicado: solo si Firebase está listo, y con try/catch para que no bloquee
+    if(firebaseListo){
+      try {
+        const snap = await nombresRef.child(check.clave).get();
+        if(snap.exists() && snap.val().yaJugo){ msg.textContent = '“' + check.nombre + '” ya participó. No puede jugar otra vez.'; msg.className = 'error'; return; }
+      } catch(e){ console.log('No se pudo verificar nombre en Firebase, se continúa en local', e); }
+    }
+
     const id = Date.now();
-    await galeriaRef.child(String(id)).set({ id, nombre: check.nombre, retoNum: retoActual.num, retoTitulo: retoActual.titulo, retoTexto: retoActual.texto, foto: fotoData, fecha: id });
-    await nombresRef.child(check.clave).set({ nombre: check.nombre, yaJugo: true, reto: retoActual.num, fecha: id });
+    const nuevo = { id, nombre: check.nombre, retoNum: retoActual.num, retoTitulo: retoActual.titulo, retoTexto: retoActual.texto, foto: fotoData, fecha: id };
+
+    if(firebaseListo){
+      try {
+        await galeriaRef.child(String(id)).set(nuevo);
+        await nombresRef.child(check.clave).set({ nombre: check.nombre, yaJugo: true, reto: retoActual.num, fecha: id });
+      } catch(e){
+        console.log('Error guardando en Firebase, se guarda en local', e);
+        const lista = obtenerGaleriaLocal(); lista.unshift(nuevo); localStorage.setItem('galeria_ruleta_local', JSON.stringify(lista)); galeriaActual = lista;
+      }
+    } else {
+      const lista = obtenerGaleriaLocal(); lista.unshift(nuevo); localStorage.setItem('galeria_ruleta_local', JSON.stringify(lista)); galeriaActual = lista;
+    }
     localStorage.setItem('ya_jugo_ruleta','si');
+    renderGaleria();
     msg.textContent = '¡Publicado! Gracias ' + check.nombre + ' por contagiar el espíritu navideño.';
     msg.className = 'exito';
     lanzarConfetti();
